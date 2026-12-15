@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Footer from "../components/Footer";
-import { getCurrentUser } from "../utils/auth";
+import { authHeaders } from "../utils/authHeaders";
 
 const API_BASE =
   import.meta.env.VITE_API_URL || "https://securecheck-api.onrender.com/api";
@@ -16,12 +16,9 @@ export default function Home() {
   const [statsLoading, setStatsLoading] = useState(true);
 
   useEffect(() => {
-    const user = getCurrentUser();
-    const params = new URLSearchParams();
-    if (user?.email) params.set("userEmail", user.email);
-    else if (user?.id) params.set("userId", user.id);
-
-    fetch(`${API_BASE}/analyzer/dashboard-stats?${params.toString()}`)
+    // Personal stats come from the verified session token, never the URL.
+    authHeaders()
+      .then((headers) => fetch(`${API_BASE}/analyzer/dashboard-stats`, { headers }))
       .then((r) => r.json())
       .then((data) => {
         if (data.success) {

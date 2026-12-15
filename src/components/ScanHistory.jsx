@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getCurrentUser } from "../utils/auth";
+import { authHeaders } from "../utils/authHeaders";
 
 const API_BASE =
   import.meta.env.VITE_API_URL ||
@@ -31,13 +31,11 @@ export default function ScanHistory({ refreshKey, onSelectScan }) {
     let cancelled = false;
     setLoading(true);
 
-    // Get current user to isolate scan history
-    const user = getCurrentUser();
+    // Identity now travels in the Authorization header, not the URL.
     const params = new URLSearchParams({ limit: "15" });
-    if (user?.email) params.set("userEmail", user.email);
-    else if (user?.id) params.set("userId", user.id);
 
-    fetch(`${API_BASE}/analyzer/history?${params.toString()}`)
+    authHeaders()
+      .then((headers) => fetch(`${API_BASE}/analyzer/history?${params.toString()}`, { headers }))
       .then((r) => r.json())
       .then((data) => {
         if (cancelled) return;
