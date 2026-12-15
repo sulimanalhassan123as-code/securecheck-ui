@@ -1,0 +1,8 @@
+# SecureCheck AI — keep crawlers out of private surfaces
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /welcome
+Disallow: /api/
+Disallow: /settings
