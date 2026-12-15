@@ -6,3 +6,6 @@ Disallow: /dashboard
 Disallow: /welcome
 Disallow: /api/
 Disallow: /settings
+Disallow: /honeypot
+Disallow: /wp-admin
+Disallow: /admin/backup

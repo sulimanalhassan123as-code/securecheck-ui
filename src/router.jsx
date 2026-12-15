@@ -13,6 +13,8 @@ import CyberAI from "./pages/CyberAI";
 import Community from "./pages/Community";
 import AdminOps from "./pages/AdminOps";
 import HelpContact from "./pages/HelpContact";
+import Honeypot from "./pages/Honeypot";
+import DecoyAdmin from "./pages/DecoyAdmin";
 
 export default function Router() {
   return (
@@ -33,6 +35,9 @@ export default function Router() {
         <Route path="/community" element={<Community />} />
         <Route path="/help" element={<HelpContact />} />
         <Route path="/admin-ops" element={<AdminOps />} />
+        <Route path="/honeypot" element={<Honeypot />} />
+        {/* decoy: only ever found by scanners, never linked from the UI */}
+        <Route path="/wp-admin" element={<DecoyAdmin />} />
       </Routes>
     </BrowserRouter>
   );
